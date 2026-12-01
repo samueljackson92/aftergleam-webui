@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aftergleam WebUI</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1>Aftergleam WebUI</h1>
+      <span id="export-info" class="muted"></span>
+    </div>
+    <div class="actions">
+      <label class="button primary" for="file-input">Upload export…</label>
+      <input id="file-input" type="file" accept=".json,application/json" multiple hidden>
+      <button id="refresh-meta" class="button" type="button" title="Fetch metadata again for papers that failed">Retry metadata</button>
+      <button id="clear-all" class="button danger" type="button">Clear data</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <section>
+        <input id="search" type="search" placeholder="Search title, abstract, authors, ID…" autocomplete="off">
+      </section>
+
+      <section>
+        <h2>Sort</h2>
+        <select id="sort">
+          <option value="added-desc">Most recently added</option>
+          <option value="added-asc">Least recently added</option>
+          <option value="published-desc">Newest paper</option>
+          <option value="published-asc">Oldest paper</option>
+          <option value="engagement-desc">Most engagement</option>
+          <option value="title-asc">Title A–Z</option>
+        </select>
+      </section>
+
+      <section>
+        <h2>Show papers with</h2>
+        <div id="signal-filters" class="chips"></div>
+        <div class="match-mode">
+          <label><input type="radio" name="match" value="any" checked> any selected</label>
+          <label><input type="radio" name="match" value="all"> all selected</label>
+        </div>
+        <label class="toggle"><input id="hide-disliked" type="checkbox"> Hide disliked</label>
+      </section>
+
+      <section>
+        <h2>Source</h2>
+        <div id="source-filters" class="chips"></div>
+      </section>
+
+      <section id="prefs-section" hidden>
+        <h2>Export settings</h2>
+        <div id="prefs"></div>
+      </section>
+    </aside>
+
+    <main>
+      <div class="status-row">
+        <span id="result-count"></span>
+        <span id="meta-progress" class="muted"></span>
+      </div>
+      <div id="empty" class="empty" hidden>
+        <p><strong>No export loaded.</strong></p>
+        <p>Upload an Aftergleam export file (for example <code>aftergleam-2026-11-30.json</code>), or drop it anywhere on this page.</p>
+        <p class="muted">The page keeps your data in this browser only. Each new upload is merged with the earlier ones.</p>
+      </div>
+      <ol id="list" class="cards"></ol>
+    </main>
+  </div>
+
+  <div id="drop-overlay" hidden><div>Drop the export file to load it</div></div>
+  <div id="toast" role="status" hidden></div>
+
+  <template id="card-tpl">
+    <li class="card">
+      <div class="card-head">
+        <a class="title" target="_blank" rel="noopener"></a>
+        <div class="badges"></div>
+      </div>
+      <div class="byline muted"></div>
+      <p class="abstract"></p>
+      <div class="card-foot">
+        <span class="id-tag"></span>
+        <span class="cats"></span>
+        <span class="links"></span>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
