@@ -552,6 +552,11 @@ function init() {
     handleFiles([...e.target.files]);
     e.target.value = "";
   });
+  const info = $("info-dialog");
+  $("info-open").addEventListener("click", () => info.showModal());
+  info.addEventListener("click", (e) => {
+    if (e.target === info) info.close(); // click on the backdrop
+  });
   $("refresh-meta").addEventListener("click", () => fetchMissingMeta({ retryFailed: true }));
   $("clear-all").addEventListener("click", () => {
     if (!confirm("Remove all loaded exports and cached metadata from this browser?")) return;
